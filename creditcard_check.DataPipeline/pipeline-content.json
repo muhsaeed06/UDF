@@ -1,0 +1,30 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "AzureFunctionActivity",
+        "typeProperties": {
+          "functionName": "write_one_to_sql_db",
+          "functionSetId": "9a664324-5f81-b08d-4303-c3db125e9f00",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "discount": "12",
+            "productId": "11"
+          }
+        },
+        "externalReferences": {
+          "connection": "84ffd181-8fa4-4e3b-958a-df8eac3c62ca"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "creditcard_check",
+        "dependsOn": []
+      }
+    ]
+  }
+}

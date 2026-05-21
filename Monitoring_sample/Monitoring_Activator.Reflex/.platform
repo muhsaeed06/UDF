@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Reflex",
+    "displayName": "Monitoring_Activator",
+    "description": "Monitoring_Activator"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0d6a82aa-c3a2-a2b9-4a67-a8e4e31a4bc0"
+  }
+}

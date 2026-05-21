@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "creditcard_check"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4c15ef1f-e1ed-a233-4229-3859bca50a43"
+  }
+}

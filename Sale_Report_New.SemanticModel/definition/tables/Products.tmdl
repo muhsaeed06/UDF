@@ -1,0 +1,152 @@
+table Products
+	lineageTag: 4d5d3a80-2f17-4e87-a204-17301a8c7e13
+
+	column ProductID
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 888d3332-9eb3-4a48-8d08-9acd8dedf967
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(100)
+		lineageTag: 39b4e0ec-795e-47ef-940b-da77bcbb23f1
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c60debce-7337-455f-a51e-ceadc645fcc4
+		summarizeBy: count
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e146095e-0871-46c1-aac0-45e93e87ac20
+		summarizeBy: count
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantityPerUnit
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 0b19b5bb-7379-43dd-ab97-154fc5b12a3e
+		summarizeBy: none
+		sourceColumn: QuantityPerUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		isNullable: false
+		sourceProviderType: decimal(10, 2)
+		lineageTag: 1aacd726-83b0-4c3a-9a1b-d49e0b0124b6
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitsInStock
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 17971328-6427-4e16-b7e4-e0060e7d40e8
+		summarizeBy: sum
+		sourceColumn: UnitsInStock
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsOnOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 078f1f66-2cd2-4590-9c87-4a97604bc934
+		summarizeBy: sum
+		sourceColumn: UnitsOnOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReorderLevel
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9d3b4227-36a1-455d-a423-8ea7dbd74459
+		summarizeBy: sum
+		sourceColumn: ReorderLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discontinued
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 05491406-de0c-4f79-b1fb-a7feed8d9f88
+		summarizeBy: none
+		sourceColumn: Discontinued
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: double
+		sourceProviderType: decimal(5, 2)
+		lineageTag: 840d8758-8abe-406a-9eac-47ea0dc372b0
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Stock Avalibility Flag'
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(5)
+		lineageTag: 4ddeb4d1-b36a-452b-9268-25c44ee4ba43
+		summarizeBy: none
+		sourceColumn: Stock Avalibility Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Flag'
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(14)
+		lineageTag: e20fdbf8-fdc7-41bb-9bbd-783addc36b44
+		summarizeBy: none
+		sourceColumn: Discount Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("ymk6o7gvqozujl3nl3gtfji7gi-i725iy4oelyutitgmphdjpgqoa.database.fabric.microsoft.com", "db_sales-9f662ef0-2c7c-4c2b-abe0-45a303b2ae9c"),
+				    dbo_Products = Source{[Schema="dbo",Item="Products"]}[Data],
+				    #"Added Conditional Column" = Table.AddColumn(dbo_Products, "Stock Avalibility Flag ", each if [UnitsInStock] > 20 then "High " else "Low"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Conditional Column",{{"Stock Avalibility Flag ", "Stock Avalibility Flag"}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Renamed Columns", "Discount Flag", each if [Discount] = 0 then "Not Discounted" else "Discounted")
+				in
+				    #"Added Conditional Column1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "UserDataFunction",
+    "displayName": "fn_inventory"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cf8dbeef-6ecf-95c2-4c08-9cb1bc9521c3"
+  }
+}

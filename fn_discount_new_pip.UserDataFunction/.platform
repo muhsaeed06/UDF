@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "UserDataFunction",
+    "displayName": "fn_discount_new_pip"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9a664324-5f81-b08d-4303-c3db125e9f00"
+  }
+}

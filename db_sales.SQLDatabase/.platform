@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SQLDatabase",
+    "displayName": "db_sales"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "03b2ae9c-45a3-abe0-4c2b-2c7c9f662ef0"
+  }
+}

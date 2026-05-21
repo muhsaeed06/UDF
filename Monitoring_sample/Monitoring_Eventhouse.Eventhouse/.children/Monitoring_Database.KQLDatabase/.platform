@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDatabase",
+    "displayName": "Monitoring_Database",
+    "description": "Monitoring_Database"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "80937a14-90a6-825c-4d82-e7d86e2dadf3"
+  }
+}

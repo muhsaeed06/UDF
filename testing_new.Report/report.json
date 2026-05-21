@@ -1,0 +1,60 @@
+{
+  "config": "{\"version\":\"5.65\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU10\",\"version\":\"5.65\",\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU10",
+            "path": "BaseThemes/CY24SU10.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Page 1",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "e0fc48bf9855d831ed40",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"117aed87749c1a20e204\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":332,\"width\":659,\"height\":322,\"z\":1,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"textSlicer\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Enter the Values'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 322.00,
+          "width": 659.00,
+          "x": 10.00,
+          "y": 332.00,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"47b2392e80040b809e80\",\"layouts\":[{\"id\":0,\"position\":{\"x\":781.033434650456,\"y\":613.7386018237082,\"z\":2,\"width\":100.1823708206687,\"height\":39.87841945288754}}],\"singleVisual\":{\"visualType\":\"actionButton\",\"drillFilterOtherVisuals\":true,\"objects\":{\"icon\":[{\"properties\":{\"shapeType\":{\"expr\":{\"Literal\":{\"Value\":\"'blank'\"}}}},\"selector\":{\"id\":\"default\"}}],\"text\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Enter'\"}}}},\"selector\":{\"id\":\"default\"}},{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Submitted'\"}}}},\"selector\":{\"id\":\"loading\"}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'DataFunction'\"}}},\"dataFunction\":{\"kind\":\"ItemLocation\",\"byReference\":{\"itemId\":{\"expr\":{\"Literal\":{\"Value\":\"'37ea7925-7c00-4bb3-995e-ea382bce1f6d'\"}}},\"workspaceId\":{\"expr\":{\"Literal\":{\"Value\":\"'63d4f547-228e-49f1-a266-63ce34bcd070'\"}}}},\"metadata\":{\"dataFunction\":{\"name\":\"write_one_to_sql_db\",\"autoRefresh\":true,\"parameters\":[{\"name\":\"discount\",\"dataType\":\"number\",\"isOptional\":false,\"type\":\"SlicerParameter\",\"slicer\":\"117aed87749c1a20e204\"},{\"name\":\"productId\",\"dataType\":\"number\",\"isOptional\":false,\"type\":\"ValueParameter\",\"value\":{\"expr\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Products\"}},\"Property\":\"ProductID\"}},\"Function\":4}}}}]}}}}}]}},\"howCreated\":\"InsertVisualButton\"}",
+          "filters": "[]",
+          "height": 39.88,
+          "width": 100.18,
+          "x": 781.03,
+          "y": 613.74,
+          "z": 2.00
+        },
+        {
+          "config": "{\"name\":\"be426000ab36a1e020a4\",\"layouts\":[{\"id\":0,\"position\":{\"x\":9.72644376899696,\"y\":0,\"z\":0,\"width\":659.452887537994,\"height\":321.9452887537994,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"CountNonNull(Products.ProductID)\"},{\"queryRef\":\"Products.ProductName\"},{\"queryRef\":\"Sum(Products.Discount)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Products\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"ProductID\"},\"Name\":\"CountNonNull(Products.ProductID)\",\"NativeReferenceName\":\"ProductID\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"ProductName\"},\"Name\":\"Products.ProductName\",\"NativeReferenceName\":\"ProductName\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Discount\"},\"Name\":\"Sum(Products.Discount)\",\"NativeReferenceName\":\"Discount\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 321.95,
+          "width": 659.45,
+          "x": 9.73,
+          "y": 0.00,
+          "z": 0.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}
